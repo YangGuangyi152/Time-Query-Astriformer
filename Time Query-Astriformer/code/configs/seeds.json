@@ -1,0 +1,27 @@
+{
+  "information_audit_members": [
+    20261901,
+    20261902,
+    20261903
+  ],
+  "information_audit_fold_offset": "100 * repeat + outer_fold",
+  "information_audit_bootstrap": 20269001,
+  "architecture_bootstrap": 20260816,
+  "time_query_teacher": "20269000 + 100 * repeat + fold",
+  "time_query_decoder": "teacher_seed + 1",
+  "six_descriptor_reference": 3407,
+  "embedding_clusters": 3407,
+  "kernel_shap_reference_sampling": 3407,
+  "audit_direct_inner": "20263001 + 100 * inner_fold + candidate_index",
+  "audit_direct_outer": "20264001 + 100 * repeat + outer_fold",
+  "scalar_and_curve_baselines": "3407 + 100 * repeat + fold",
+  "mlp_descriptor_output": "baseline_seed + descriptor_index",
+  "mlp_curve": "baseline_seed + 100",
+  "controlled_finetune_sampler": "20269500 + fold",
+  "architecture_ablation": "20269700 + fold + 100 * variant_index",
+  "internal_confirmation_teacher": 20261001,
+  "internal_confirmation_decoder": 20261002,
+  "descriptor_consistency_bootstrap": 20260917,
+  "public_kernel_shap_coalitions": 3407,
+  "temporal_attribution_bootstrap": 20260816
+}

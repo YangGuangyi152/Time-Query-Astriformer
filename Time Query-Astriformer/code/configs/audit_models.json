@@ -1,0 +1,75 @@
+{
+  "structured_timequery": {
+    "estimator": "unified staged identifiable additive estimator",
+    "formula": "mu(t)+a_p(t)+f(x,t)+g(x,p,t)",
+    "assessor_main_basis": [
+      "level",
+      "amplitude",
+      "population_curve_derivative",
+      "late_persistence"
+    ],
+    "shared_chemistry": {
+      "curve_pca_components": 3,
+      "ridge_alpha": 100.0
+    },
+    "interaction": {
+      "mode": "centered assessor-by-chemistry tensor with learned time-query basis",
+      "rank": 4,
+      "d_model": 16,
+      "fourier_frequencies": 4,
+      "learning_rate": 0.003,
+      "epochs": 12,
+      "interaction_output_lambda": 1.0,
+      "coefficient_lambda": 0.01,
+      "smoothness_lambda": 0.001,
+      "seeds": [
+        20261901,
+        20261902,
+        20261903
+      ]
+    },
+    "constraints": [
+      "mean assessor main effect across 18 assessors equals zero",
+      "mean interaction across 18 assessors equals zero",
+      "interaction at training-fold mean chemistry equals zero"
+    ]
+  },
+  "direct_models": {
+    "feature_vector": "15 standardized phenolics concatenated with 18D centered assessor identity; no manually expanded chemistry-assessor products",
+    "response_adapter": "training-only PCA of the complete 150-point curve",
+    "PLS": {
+      "response_components": 8,
+      "model": {
+        "n_components": 10,
+        "scale": true
+      }
+    },
+    "RF": {
+      "response_components": 12,
+      "model": {
+        "n_estimators": 500,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      }
+    },
+    "XGBoost": {
+      "response_components": 8,
+      "model": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0,
+        "reg_alpha": 0.0
+      }
+    }
+  },
+  "primary_metric": "wine_macro_rmse_of_complete_150_point_curve",
+  "secondary_metrics": [
+    "AUC_MAE",
+    "Im_MAE",
+    "Tm_primary_MAE_s"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "dataset": {
+    "path": "retraining_dataset.npz",
+    "n_wines": 56,
+    "n_curves": 759,
+    "n_assessors": 18,
+    "n_chemicals": 15,
+    "n_times": 150
+  },
+  "split": {
+    "path": "code/configs/audit_wine_folds.csv",
+    "outer": "3 repeats x 7 wine-grouped folds",
+    "inner": "5 wine-grouped folds inside each outer development set"
+  },
+  "model_hierarchy": {
+    "M0": "mu(t)",
+    "M1": "mu(t)+a_p(t)",
+    "M2": "mu(t)+a_p(t)+f(x_w,t)",
+    "M3": "mu(t)+a_p(t)+f(x_w,t)+g(x_w,p,t)"
+  },
+  "primary_metric": "wine-macro full-curve RMSE",
+  "secondary_metrics": [
+    "MAE",
+    "curve_correlation",
+    "AUC_MAE",
+    "Im_MAE",
+    "Tm_MAE"
+  ],
+  "timewise_losses": [
+    "MAE",
+    "RMSE"
+  ],
+  "time_stages": [
+    {
+      "stage": "formation",
+      "lower_s": 0.0,
+      "upper_s": 10.0,
+      "right_closed": false
+    },
+    {
+      "stage": "peak_early_hold",
+      "lower_s": 10.0,
+      "upper_s": 20.0,
+      "right_closed": false
+    },
+    {
+      "stage": "late_decay",
+      "lower_s": 20.0,
+      "upper_s": 30.0,
+      "right_closed": true
+    }
+  ],
+  "chemical_groups": {
+    "flavan-3-ol_monomers": [
+      "GC",
+      "EGC",
+      "C",
+      "EC"
+    ],
+    "procyanidin_dimers": [
+      "PB1",
+      "PB2"
+    ],
+    "galloylated_flavan-3-ols": [
+      "EGCG",
+      "ECG"
+    ],
+    "phenolic_acids": [
+      "GA",
+      "CA",
+      "FA",
+      "p_CA"
+    ],
+    "flavonols": [
+      "Q",
+      "KF"
+    ],
+    "aging-associated_marker": [
+      "VL"
+    ]
+  },
+  "baseline_models": [
+    "Direct_PLS",
+    "Direct_RF",
+    "Direct_XGBoost"
+  ],
+  "bootstrap": {
+    "unit": "wine",
+    "n_resamples": 10000,
+    "seed": 20269001
+  },
+  "group_ablation": {
+    "clear_loss_rule": "wine-bootstrap 95% CI lower bound of full-minus-ablated RMSE benefit is greater than zero",
+    "compound_followup": "only compounds inside groups passing the clear-loss rule"
+  },
+  "minimal_panel": {
+    "selection_data": "inner wine-grouped CV only",
+    "search": "forward chemical-group inclusion followed by within-selected-group compound refinement",
+    "rule": "smallest panel within one standard error of the full 15-compound panel",
+    "outer_results_used_for_size_selection": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "dataset": "retraining_dataset.npz",
+  "wine_split_registry": "code/configs/neural_wine_folds.csv",
+  "locked_wines_excluded_from_all_analysis": [
+    13,
+    16
+  ],
+  "outer_cv": {
+    "repeats": 3,
+    "folds_per_repeat": 7,
+    "source_columns": [
+      "repeat",
+      "outer_fold",
+      "wine_id",
+      "outer_role"
+    ]
+  },
+  "early_stopping": {
+    "selected_inner_fold": 0,
+    "selection_metric": "wine-macro curve RMSE",
+    "teacher_max_epochs": 800,
+    "decoder_max_epochs": 250,
+    "decoder_patience": 45,
+    "minimum_improvement": 1e-05
+  },
+  "model": {
+    "phenolics": 15,
+    "panelists": 18,
+    "token_dimension": 32,
+    "encoder_depth": 6,
+    "encoder_heads": 8,
+    "attention_head_dimension": 16,
+    "hyperconnection_streams": 4,
+    "attention_dropout": 0.1,
+    "feedforward_dropout": 0.1,
+    "time_frequencies": 6,
+    "time_query_layers": 2,
+    "time_query_heads": 8,
+    "time_query_feedforward_dimension": 160,
+    "time_query_dropout": 0.1,
+    "functional_rank": 20
+  },
+  "stage_contract_seconds": {
+    "formation": [
+      0.0,
+      10.0
+    ],
+    "peak_hold": [
+      10.0,
+      20.0
+    ],
+    "late_decay": [
+      20.0,
+      30.0
+    ]
+  },
+  "bootstrap": {
+    "unit": "wine",
+    "replicates": 5000,
+    "seed": 20260816
+  },
+  "variants": [
+    "full"
+  ]
+}
