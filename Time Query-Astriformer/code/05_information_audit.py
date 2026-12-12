@@ -1,8 +1,8 @@
 import argparse
 from pathlib import Path
 
-import numpy as np
 import torch
+import numpy as np
 
 from public_common import PACKAGE_ROOT, add_audit_path, configure_restricted, read_json, result_root
 
